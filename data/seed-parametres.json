@@ -1,0 +1,32 @@
+{
+  "nomSite": "Digital Intelligency Academy",
+  "accroche": "Apprenez aujourd’hui, développez vos compétences et certifiez vos acquis.",
+  "whatsappNumero": "22670228918",
+  "moyensPaiement": [
+    {
+      "id": "orange-money",
+      "nom": "Orange Money",
+      "actif": true,
+      "numero": "+226 55 94 69 10"
+    },
+    {
+      "id": "mtn-money",
+      "nom": "MTN Mobile Money",
+      "actif": false,
+      "numero": "05 00 00 00 00"
+    },
+    {
+      "id": "moov-money",
+      "nom": "Moov Money (Telmob)",
+      "actif": true,
+      "numero": "+226 70 22 89 18"
+    },
+    {
+      "id": "wave",
+      "nom": "Wave",
+      "actif": false,
+      "numero": "07 00 00 00 00"
+    }
+  ],
+  "bonusAffiliationFCFA": 1000
+}

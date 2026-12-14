@@ -1,0 +1,110 @@
+[
+  {
+    "id": "f1",
+    "titre": "Formation complète : Réussir sur les réseaux sociaux",
+    "type": "video",
+    "categorie": "Marketing Digital",
+    "niveau": "Débutant",
+    "duree": "6h de vidéo en 12 modules",
+    "prix": 35000,
+    "image": "",
+    "apercu": "",
+    "description": "Une formation vidéo complète pour construire une présence professionnelle sur Facebook, Instagram et TikTok, créer du contenu qui attire, et convertir votre audience en clients.",
+    "modules": [
+      "Module 1 : Choisir les bons réseaux pour votre activité",
+      "Module 2 : Créer une identité visuelle cohérente",
+      "Module 3 : Produire du contenu qui capte l'attention",
+      "Module 4 : Comprendre les algorithmes en 2026",
+      "Module 5 : Convertir vos abonnés en clients"
+    ]
+  },
+  {
+    "id": "f2",
+    "titre": "Guide PDF : Réussir sa prospection sur TikTok",
+    "type": "pdf",
+    "categorie": "TikTok & Vidéo courte",
+    "niveau": "Débutant",
+    "duree": "42 pages",
+    "prix": 8000,
+    "image": "",
+    "apercu": "",
+    "description": "Un guide pratique et illustré pour comprendre TikTok, créer vos premières vidéos et attirer un public intéressé par vos produits et services.",
+    "modules": [
+      "Comprendre l'algorithme TikTok",
+      "20 idées de vidéos prêtes à tourner",
+      "Les erreurs à éviter au démarrage",
+      "Passer de la vue à la vente"
+    ]
+  },
+  {
+    "id": "f3",
+    "titre": "E-book : Les fondamentaux du Marketing de Réseau",
+    "type": "ebook",
+    "categorie": "Marketing de Réseau",
+    "niveau": "Débutant",
+    "duree": "68 pages",
+    "prix": 10000,
+    "image": "",
+    "apercu": "",
+    "description": "Tout ce qu'il faut savoir pour démarrer sereinement en marketing de réseau : mentalité, prospection, duplication et suivi client.",
+    "modules": [
+      "Chapitre 1 : Adopter la bonne mentalité",
+      "Chapitre 2 : Construire sa liste de contacts",
+      "Chapitre 3 : Présenter son activité simplement",
+      "Chapitre 4 : Fidéliser et dupliquer"
+    ]
+  },
+  {
+    "id": "f4",
+    "titre": "Formation vidéo : Publicités Facebook qui convertissent",
+    "type": "video",
+    "categorie": "Publicité en ligne",
+    "niveau": "Intermédiaire",
+    "duree": "4h30 de vidéo en 8 modules",
+    "prix": 30000,
+    "image": "",
+    "apercu": "",
+    "description": "Apprenez à créer, cibler et optimiser des campagnes publicitaires Facebook et Instagram rentables, même avec un petit budget de départ.",
+    "modules": [
+      "Module 1 : Créer un compte publicitaire professionnel",
+      "Module 2 : Définir sa cible idéale",
+      "Module 3 : Créer des visuels qui arrêtent le scroll",
+      "Module 4 : Lire et optimiser ses statistiques"
+    ]
+  },
+  {
+    "id": "f5",
+    "titre": "PDF : 30 scripts de prospection WhatsApp",
+    "type": "pdf",
+    "categorie": "Prospection & Vente",
+    "niveau": "Tous niveaux",
+    "duree": "25 pages",
+    "prix": 6000,
+    "image": "",
+    "apercu": "",
+    "description": "Des messages prêts à l'emploi et adaptables pour aborder, relancer et convaincre vos prospects sur WhatsApp sans paraître insistant.",
+    "modules": [
+      "10 messages de premier contact",
+      "10 messages de relance",
+      "10 messages de closing"
+    ]
+  },
+  {
+    "id": "f6",
+    "titre": "E-book : Devenir un leader en marketing de réseau",
+    "type": "ebook",
+    "categorie": "Leadership",
+    "niveau": "Avancé",
+    "duree": "90 pages",
+    "prix": 12000,
+    "image": "",
+    "apercu": "",
+    "description": "Un guide pour développer votre posture de leader, former et accompagner votre équipe, et faire grandir durablement votre réseau.",
+    "modules": [
+      "Développer sa posture de leader",
+      "Former efficacement son équipe",
+      "Organiser des réunions qui motivent",
+      "Gérer les périodes de doute"
+    ]
+  }
+]

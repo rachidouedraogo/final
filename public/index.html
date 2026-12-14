@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17102f">
+  <meta name="description" content="Digital Intelligency Academy — apprenez, progressez et certifiez vos compétences.">
+  <title>Digital Intelligency Academy — Plateforme premium</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icones/icone-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <!-- Accès obligatoire : aucune formation ni donnée de compte n'est affichée avant connexion. -->
+  <div class="auth-shell" id="authGate">
+    <section class="auth-story">
+      <div class="auth-brand"><span class="brand-mark">✦</span><span>DIGITAL INTELLIGENCY <b>ACADEMY</b></span></div>
+      <div class="auth-story-content">
+        <span class="pill gold-pill">APPRENDRE · SE FORMER · RÉUSSIR</span>
+        <h1>Votre prochain niveau commence <em>maintenant.</em></h1>
+        <p>Une expérience d'apprentissage moderne pour développer vos compétences, suivre vos progrès et valoriser vos acquis.</p>
+        <div class="auth-benefits">
+          <div><span>✦</span><p><b>Formations structurées</b><small>Des programmes organisés par modules.</small></p></div>
+          <div><span>◷</span><p><b>Progression personnelle</b><small>Apprenez à votre rythme et retrouvez votre parcours.</small></p></div>
+          <div><span>♜</span><p><b>Certificats vérifiables</b><small>Un certificat de réussite après validation des critères.</small></p></div>
+        </div>
+      </div>
+      <div class="auth-foot">© <span id="authYear"></span> Digital Intelligency Academy</div>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <div class="auth-mobile-brand">✦ DIGITAL INTELLIGENCY <b>ACADEMY</b></div>
+        <div class="deep-link-notice" id="deepLinkNotice" hidden>Vous avez reçu un lien vers une formation. Connectez-vous ou créez un compte pour l'ouvrir directement dans l'application.</div>
+        <div class="auth-heading">
+          <span class="eyebrow">ESPACE PERSONNEL SÉCURISÉ</span>
+          <h2 id="authTitle">Bienvenue de retour</h2>
+          <p class="muted" id="authSubtitle">Connectez-vous pour accéder à votre espace de formation.</p>
+        </div>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Connexion</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Créer un compte</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>Nom d'utilisateur <span>*</span>
+            <input type="text" id="loginUsername" name="username" placeholder="Ex. : rachid_edu" autocomplete="username" minlength="3" required>
+          </label>
+          <label>Mot de passe <span>*</span>
+            <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+          </label>
+          <p class="auth-message" id="loginMessage" role="alert"></p>
+          <button type="submit" class="gold-btn auth-submit" id="loginSubmit">Se connecter <span>→</span></button>
+          <p class="auth-switch">Vous n'avez pas encore de compte ? <button type="button" data-auth-tab="register">Créer mon compte</button></p>
+        </form>
+
+        <form id="registerForm" class="auth-form" hidden>
+          <div class="auth-two-fields">
+            <label>Nom complet <span>*</span>
+              <input type="text" id="registerName" autocomplete="name" maxlength="100" required placeholder="Nom et prénom">
+            </label>
+            <label>Nom d'utilisateur <span>*</span>
+              <input type="text" id="registerUsername" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" required placeholder="3 à 24 caractères">
+            </label>
+          </div>
+          <label>Adresse e-mail <span>*</span>
+            <input type="email" id="registerEmail" autocomplete="email" maxlength="160" required placeholder="vous@exemple.com">
+          </label>
+          <input type="hidden" id="registerReferralCode">
+          <p class="referral-invite-note" id="registerReferralInfo" hidden>Vous avez été invité par un membre de Digital Intelligency Academy. Votre parrainage sera pris en compte après votre première souscription validée.</p>
+          <label>Téléphone (facultatif)
+            <input type="tel" id="registerPhone" autocomplete="tel" maxlength="40" placeholder="+226 ...">
+          </label>
+          <label>Mot de passe <span>*</span>
+            <input type="password" id="registerPassword" autocomplete="new-password" minlength="10" required placeholder="10 caractères minimum">
+          </label>
+          <label>Confirmer le mot de passe <span>*</span>
+            <input type="password" id="registerPasswordConfirm" autocomplete="new-password" minlength="10" required placeholder="Saisissez à nouveau le mot de passe">
+          </label>
+          <div class="contract-acceptance">
+            <label class="checkbox-line">
+              <input type="checkbox" id="acceptContract" required>
+              <span>J'ai lu et j'accepte le <a href="/conditions" target="_blank" rel="noopener">Contrat d'utilisation et de formation</a>, y compris les règles d'accès, de paiement, de certification et de protection des contenus. <b>*</b></span>
+            </label>
+            <small>Votre acceptation, la version du contrat et la date seront enregistrées avec votre compte.</small>
+          </div>
+          <p class="auth-message" id="registerMessage" role="alert"></p>
+          <button type="submit" class="gold-btn auth-submit" id="registerSubmit">Créer mon compte <span>→</span></button>
+          <p class="auth-switch">Vous avez déjà un compte ? <button type="button" data-auth-tab="login">Se connecter</button></p>
+        </form>
+        <div class="auth-security"><span>▣</span> Accès privé · Connexion sécurisée · Données stockées sur MongoDB</div>
+        <button type="button" class="outline-btn dia-install-auth" data-install-app>
+          <span aria-hidden="true">▣</span> Installer l'application sur mon téléphone
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Application complète, affichée après authentification uniquement. -->
+  <div id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>DIGITAL <span class="gold">INTELLIGENCY</span></span></div>
+      <div class="side-label">ESPACE APPRENANT</div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="home">⌂ <span>Accueil</span></button>
+        <button class="nav-link" data-page="catalog">▦ <span>Catalogue</span></button>
+        <button class="nav-link" data-page="mycourses">▤ <span>Mes formations</span></button>
+        <button class="nav-link" data-page="certificates">♜ <span>Certificats</span></button>
+        <button class="nav-link" data-page="quiz">☷ <span>Évaluations</span></button>
+        <div class="side-label second">OFFRES & PARTAGE</div>
+        <button class="nav-link" data-page="subscription">◈ <span>Mon abonnement</span></button>
+        <button class="nav-link" data-page="affiliation">★ <span>Affiliation & bonus</span></button>
+        <div class="side-label second">DÉVELOPPEMENT</div>
+        <button class="nav-link" data-page="studio">✎ <span>Studio formateur</span></button>
+        <button class="nav-link" data-page="analytics">▥ <span>Mes statistiques</span></button>
+        <div class="side-label second">MON COMPTE</div>
+        <button class="nav-link" data-page="profile">◎ <span>Mon profil</span></button>
+        <button class="nav-link dia-install-nav" type="button" data-install-app><span aria-hidden="true">▣</span> <span>Installer l'application</span></button>
+        <a class="nav-link admin-link" id="adminShortcut" href="/admin" hidden>⚙ <span>Administration</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-icon">?</div><div><b>Besoin d'aide ?</b><small>Contactez notre équipe.</small></div></div>
+      <button class="sidebar-logout" id="logoutButton">↪ Se déconnecter</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+        <div class="crumb">Plateforme <span>/</span> <b id="crumb">Accueil</b></div>
+        <div class="top-actions">
+          <button type="button" class="outline-btn dia-install-topbar" data-install-app>▣ Installer l'application</button>
+          <span class="connection-state"><i></i> Espace connecté</span>
+          <div class="avatar" id="userAvatar">DI</div>
+          <div class="user-meta"><b id="userMetaName">Apprenant</b><small id="userMetaRole">Apprenant</small></div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><div class="eyebrow" id="todayLabel">VOTRE ESPACE D'APPRENTISSAGE</div><h1>Bonjour <span id="welcomeName">à vous</span> <span class="wave">✦</span></h1><p class="muted">Reprenez votre parcours et continuez à développer vos compétences.</p></div><button class="outline-btn" data-go="catalog">Explorer les formations ↗</button></div>
+        <section class="home-banner-carousel" id="homeBannerCarousel" aria-label="Actualités et affiches de l'académie" hidden>
+          <div class="home-banner-viewport" id="homeBannerViewport"></div>
+          <button class="banner-arrow banner-prev" type="button" data-banner-prev aria-label="Affiche précédente">‹</button>
+          <button class="banner-arrow banner-next" type="button" data-banner-next aria-label="Affiche suivante">›</button>
+          <div class="banner-dots" id="homeBannerDots" aria-label="Choisir une affiche"></div>
+        </section>
+        <div class="hero">
+          <div class="hero-copy"><span class="pill gold-pill">VOTRE AVENIR COMMENCE ICI</span><h2>Apprenez aujourd'hui.<br><em>Réussissez demain.</em></h2><p>Accédez à des formations pratiques, progressez à votre rythme et valorisez les compétences que vous développez.</p><button class="gold-btn" data-go="catalog">Découvrir les formations <span>→</span></button></div>
+          <div class="hero-art"><div class="orb"></div><div class="book-stack"><span>✦</span><b>LEARNING</b><small>YOUR NEXT LEVEL</small></div><div class="floating-card">✧ <b>Votre progression</b><small>Un pas après l'autre</small></div></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon purple">▤</div><div><small>Formations suivies</small><strong id="statCourses">0</strong><span class="muted">Votre parcours</span></div></div>
+          <div class="stat-card"><div class="stat-icon gold-bg">♜</div><div><small>Certificats obtenus</small><strong id="statCertificates">0</strong><span class="muted">Vos réussites</span></div></div>
+          <div class="stat-card"><div class="stat-icon blue">◷</div><div><small>Modules terminés</small><strong id="statModules">0</strong><span class="muted">Étapes validées</span></div></div>
+          <div class="stat-card"><div class="stat-icon green">◎</div><div><small>Progression moyenne</small><strong id="statProgress">0%</strong><span class="muted">Continuez ainsi</span></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">REPRENEZ VOTRE PARCOURS</div><h2>Mes formations en cours</h2></div><button class="text-btn" data-go="mycourses">Voir tout →</button></div>
+        <div class="course-grid" id="homeCourses"></div>
+        <div class="section-heading"><div><div class="eyebrow">À DÉCOUVRIR</div><h2>Formations recommandées</h2></div><button class="text-btn" data-go="catalog">Tout le catalogue →</button></div>
+        <div class="course-grid" id="homeRecommended"></div>
+      </section>
+
+      <section class="page" id="page-catalog">
+        <div class="eyebrow">DÉVELOPPEZ VOTRE POTENTIEL</div><h1>Catalogue des formations</h1><p class="muted">Explorez les programmes disponibles et choisissez votre prochaine compétence.</p>
+        <div class="catalog-tools"><input id="searchCourses" placeholder="⌕ Rechercher une formation..." aria-label="Rechercher une formation"><select id="category"><option value="all">Toutes les catégories</option></select></div>
+        <div class="filter-row" id="categoryFilters"><button class="filter active" data-filter="all">Toutes</button></div>
+        <div class="course-grid catalog-grid" id="catalogGrid"></div>
+      </section>
+
+      <section class="page" id="page-detail">
+        <button class="text-btn" data-go="catalog">← Retour au catalogue</button>
+        <div class="detail-layout">
+          <div>
+            <div class="course-cover detail-cover" id="detailCover"><span>FORMATION</span><b id="detailCoverTitle">DIGITAL LEARNING</b><div class="cover-symbol">✦</div></div>
+            <div class="eyebrow">À PROPOS DE LA FORMATION</div><h1 id="detailTitle">Détail de la formation</h1><p class="muted" id="detailDescription"></p>
+            <h2>Objectifs et programme</h2><ul class="check-list" id="detailObjectives"></ul>
+            <h2>Programme de la formation</h2><div id="detailModules"></div>
+          </div>
+          <aside class="enroll-card"><div class="eyebrow">VOTRE PARCOURS</div><div class="price" id="detailPrice">—</div><p class="muted" id="detailMeta"></p><div class="tiny" id="detailFormat"></div><div id="detailAction"></div><div id="courseShareBlock" class="course-share-block"></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-lesson">
+        <button class="text-btn" data-go="mycourses">← Retour à mes formations</button>
+        <div class="eyebrow">VOTRE ESPACE DE COURS</div><h1 id="lessonCourseTitle">Lecteur de cours</h1><p class="muted" id="lessonCourseDescription"></p>
+        <div class="lesson-layout">
+          <div>
+            <div id="lessonMedia" class="video-placeholder"><div class="play">▶</div><span class="video-caption">VOTRE APPRENTISSAGE, À VOTRE RYTHME</span></div>
+            <h2 id="lessonTitle">Sélectionnez un module</h2><p class="muted" id="lessonText">Choisissez un module dans le programme pour commencer.</p>
+            <div class="lesson-tabs"><button class="tab active" data-lesson-tab="content">Contenu</button><button class="tab" data-lesson-tab="resources">Ressources</button></div>
+            <div id="lessonContent" class="lesson-content"></div>
+            <button class="gold-btn" id="completeModuleButton" disabled>Marquer ce module comme terminé →</button>
+            <p class="feedback" id="lessonFeedback" role="status"></p>
+            <div id="goToQuizWrap" class="quiz-next" hidden><p>Vous avez terminé les modules. Passez l'évaluation finale pour valider vos acquis.</p><button class="dark-btn" id="goToQuizButton">Passer l'évaluation →</button></div>
+          </div>
+          <aside class="lesson-list"><h3>Programme du cours</h3><div class="progress-line"><span id="lessonProgressBar" style="width:0%"></span></div><div class="progress-meta"><small>Progression</small><b id="lessonProgressText">0%</b></div><div id="lessonModuleList"></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-mycourses">
+        <div class="eyebrow">VOTRE BIBLIOTHÈQUE PERSONNELLE</div><h1>Mes formations</h1><p class="muted">Retrouvez ici les formations auxquelles votre inscription est confirmée.</p>
+        <div class="course-grid catalog-grid" id="myCoursesGrid"></div>
+        <div id="myOrders" class="orders-panel"></div>
+      </section>
+
+      <section class="page" id="page-certificates">
+        <div class="eyebrow">VALORISEZ VOS COMPÉTENCES</div><h1>Mes certificats</h1><p class="muted">Vos certificats sont délivrés après validation des modules et, lorsqu'elle est prévue, de l'évaluation finale.</p>
+        <div id="certificatesList" class="certificates-list"></div>
+        <p class="legal-note">Les certificats émis par la plateforme attestent la réussite du parcours correspondant. Ils ne constituent pas un diplôme d'État ni une accréditation externe, sauf mention expresse sur le programme concerné.</p>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="eyebrow">TESTEZ VOS CONNAISSANCES</div><h1>Évaluations</h1><p class="muted">Choisissez une formation inscrite pour passer son évaluation finale.</p>
+        <div class="form-card quiz-selector"><label>Formation<select id="quizCourseSelect"><option value="">Sélectionnez une formation</option></select></label><button class="gold-btn" id="loadQuizButton">Charger l'évaluation →</button></div>
+        <div id="quizWorkspace"></div>
+      </section>
+
+      <section class="page" id="page-subscription">
+        <div class="eyebrow">VOTRE ACCÈS PREMIUM</div><h1>Mon abonnement</h1><p class="muted">Choisissez un forfait mensuel ou annuel. Les formations comprises dans chaque offre sont sélectionnées par l'administration.</p>
+        <div id="mySubscriptionCurrent" class="subscription-current"></div>
+        <div class="section-heading"><div><div class="eyebrow">NOS FORFAITS</div><h2>Choisir un abonnement</h2></div></div>
+        <div id="availablePlans" class="subscription-plan-grid"></div>
+        <div id="mySubscriptionHistory" class="orders-panel"></div>
+      </section>
+
+      <section class="page" id="page-affiliation">
+        <div class="eyebrow">INVITEZ VOTRE COMMUNAUTÉ</div><h1>Affiliation & bonus</h1><p class="muted">Partagez votre lien personnel. Lorsqu'une personne crée un compte avec votre lien et règle son premier abonnement, un bonus est enregistré sur votre espace.</p>
+        <div class="referral-share-card"><div><span class="eyebrow">VOTRE CODE PERSONNEL</span><h2 id="referralCodeDisplay">—</h2><p class="muted">Votre lien d'affiliation à partager</p><div class="referral-copy-row"><input id="referralLinkInput" readonly aria-label="Lien d'affiliation"><button class="gold-btn" id="copyReferralLink">Copier le lien</button></div><p class="feedback" id="referralCopyMessage"></p></div><div class="referral-star">★</div></div>
+        <div class="stats-grid"><div class="stat-card"><div class="stat-icon purple">♙</div><div><small>Comptes parrainés</small><strong id="referralCount">0</strong></div></div><div class="stat-card"><div class="stat-icon gold-bg">✦</div><div><small>Bonus cumulés</small><strong id="referralTotal">0 FCFA</strong></div></div><div class="stat-card"><div class="stat-icon green">◷</div><div><small>Bonus à recevoir</small><strong id="referralUnpaid">0 FCFA</strong></div></div></div>
+        <div class="section-heading"><div><div class="eyebrow">VOS RECOMMANDATIONS</div><h2>Comptes invités</h2></div></div><div id="referralPeopleTable" class="orders-panel"></div>
+        <div class="section-heading"><div><div class="eyebrow">VOS RÉCOMPENSES</div><h2>Historique des bonus</h2></div></div><div id="referralBonusesTable" class="orders-panel"></div>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="eyebrow">PARTAGEZ VOTRE EXPERTISE</div><h1>Studio formateur</h1><p class="muted">Vous souhaitez proposer un programme et accompagner des apprenants ? Présentez votre expertise à notre équipe.</p>
+        <div class="form-card"><h2>Proposer ma candidature de formateur</h2><form id="trainerRequestForm"><label>Votre domaine d'expertise<textarea id="trainerExpertise" required minlength="8" maxlength="500" placeholder="Présentez vos compétences, vos expériences et les sujets que vous souhaitez enseigner..."></textarea></label><label>Portfolio ou lien professionnel (facultatif)<input id="trainerPortfolio" maxlength="500" placeholder="https://..."></label><button type="submit" class="gold-btn">Envoyer ma candidature →</button><p class="feedback" id="trainerFeedback" role="status"></p></form></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="eyebrow">VOTRE ACTIVITÉ D'APPRENTISSAGE</div><h1>Mes statistiques</h1><p class="muted">Suivez les étapes déjà validées dans vos formations.</p>
+        <div class="stats-grid"><div class="stat-card"><div class="stat-icon purple">▤</div><div><small>Formations</small><strong id="analyticsCourses">0</strong></div></div><div class="stat-card"><div class="stat-icon gold-bg">♜</div><div><small>Certificats</small><strong id="analyticsCertificates">0</strong></div></div><div class="stat-card"><div class="stat-icon blue">✓</div><div><small>Modules validés</small><strong id="analyticsModules">0</strong></div></div><div class="stat-card"><div class="stat-icon green">◎</div><div><small>Avancement global</small><strong id="analyticsProgress">0%</strong></div></div></div>
+        <div class="chart-card"><h2>Progression par formation</h2><div id="analyticsBars" class="analytics-bars"></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="eyebrow">VOTRE COMPTE</div><h1>Mon profil</h1>
+        <div class="profile-card"><div class="avatar big" id="profileAvatar">DI</div><div><h2 id="profileDisplayName">Mon profil</h2><p class="muted" id="profileIdentity"></p></div></div>
+        <form class="form-card" id="profileForm"><h2>Informations personnelles</h2><label>Nom complet<input type="text" id="profileName" maxlength="100" required></label><label>Nom d'utilisateur<input type="text" id="profileUsername" disabled></label><label>Adresse e-mail<input type="email" id="profileEmail" disabled></label><label>Téléphone<input type="tel" id="profilePhone" maxlength="40"></label><label>À propos<textarea id="profileBio" maxlength="500" placeholder="Présentez-vous en quelques mots..."></textarea></label><button type="submit" class="gold-btn">Enregistrer les modifications →</button><p class="feedback" id="profileFeedback" role="status"></p><p class="legal-note">Le nom d'utilisateur et l'adresse e-mail servent à identifier votre compte. Pour les modifier, contactez l'administration.</p></form>
+      </section>
+
+      <footer>© <span id="footerYear"></span> Digital Intelligency Academy · Apprendre · Se former · Réussir</footer>
+    </main>
+  </div>
+  <div id="contractRenewal" class="contract-renewal-overlay" hidden>
+    <section class="contract-renewal-card">
+      <div class="brand-mark">✦</div>
+      <span class="eyebrow">MISE À JOUR CONTRACTUELLE</span>
+      <h2>Une nouvelle version du contrat doit être acceptée</h2>
+      <p class="muted">Pour poursuivre, veuillez consulter le contrat d'utilisation et de formation mis à jour. Votre compte reste connecté, mais les espaces de formation demeurent verrouillés jusqu'à votre acceptation.</p>
+      <a class="outline-btn" href="/conditions" target="_blank" rel="noopener">Lire le contrat complet ↗</a>
+      <form id="contractRenewForm"><label class="checkbox-line"><input type="checkbox" id="contractRenewCheck" required><span>J'ai lu et j'accepte le contrat d'utilisation et de formation dans sa version actuelle.</span></label><button class="gold-btn auth-submit" type="submit">Accepter et continuer →</button><p id="contractRenewMessage" class="auth-message" role="alert"></p></form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/pwa.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

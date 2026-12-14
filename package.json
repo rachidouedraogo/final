@@ -1,0 +1,21 @@
+{
+  "name": "digital-intelligency-academy",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Plateforme premium de formation en ligne avec abonnements mensuels et annuels, certifications, affiliation, promotions, bannières dynamiques, liens directs de formation, PWA et MongoDB Atlas.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/script.js && node --check public/admin.js && node --check public/verification.js && node --check public/pwa.js && node --check public/sw.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongodb": "^6.10.0",
+    "multer": "^2.0.2"
+  }
+}

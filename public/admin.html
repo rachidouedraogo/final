@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17102f">
+  <title>Administration — Digital Intelligency Academy</title><link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icones/icone-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="admin-body">
+  <section class="admin-login-wrap" id="adminLoginWrap">
+    <div class="admin-login-card">
+      <div class="brand admin-login-brand"><span class="brand-mark">✦</span><span>DIGITAL <span class="gold">INTELLIGENCY</span></span></div>
+      <span class="eyebrow">ESPACE DE GESTION SÉCURISÉ</span><h1>Administration</h1>
+      <p class="muted">Connectez-vous avec le compte administrateur autorisé.</p>
+      <form id="adminLoginForm"><label>Nom d'utilisateur<input id="adminUsername" required autocomplete="username" placeholder="Nom d'utilisateur admin"></label><label>Mot de passe<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Mot de passe administrateur"></label><p id="adminLoginMessage" class="auth-message" role="alert"></p><button class="gold-btn auth-submit" type="submit">Accéder à l'administration →</button></form>
+      <button type="button" class="outline-btn dia-install-auth" data-install-app>▣ Installer l'application sur mon téléphone</button>
+      <a href="/" class="text-btn">← Retour à la plateforme</a>
+    </div>
+  </section>
+
+  <div id="adminShell" hidden>
+    <aside class="admin-sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>DIGITAL <span class="gold">INTELLIGENCY</span></span></div>
+      <div class="side-label">CENTRE DE GESTION</div>
+      <button class="admin-nav active" data-admin-page="dashboard">▦ Tableau de bord</button>
+      <button class="admin-nav" data-admin-page="courses">▤ Formations</button>
+      <button class="admin-nav" data-admin-page="banners">▧ Bannières de l’accueil</button>
+      <button class="admin-nav" data-admin-page="learners">♙ Apprenants</button>
+      <button class="admin-nav" data-admin-page="orders">▣ Commandes</button>
+      <button class="admin-nav" data-admin-page="plans">◈ Forfaits d'abonnement</button>
+      <button class="admin-nav" data-admin-page="subscriptions">▣ Abonnements</button>
+      <button class="admin-nav" data-admin-page="affiliates">★ Affiliation & bonus</button>
+      <button class="admin-nav" data-admin-page="certificates">♜ Certificats</button>
+      <button class="admin-nav" data-admin-page="trainers">✎ Candidatures formateurs</button>
+      <button class="admin-nav" data-admin-page="promotions">✧ Codes promotionnels</button>
+      <button class="admin-nav" data-admin-page="settings">⚙ Paramètres</button>
+      <button class="admin-nav" type="button" data-install-app>▣ Installer l'application</button>
+      <div class="sidebar-bottom"><div class="help-icon">✓</div><div><b>Accès administrateur</b><small>Gestion de la plateforme</small></div></div>
+      <button class="sidebar-logout" id="adminLogout">↪ Se déconnecter</button>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><div><div class="eyebrow">DIGITAL INTELLIGENCY ACADEMY</div><h1 id="adminPageTitle">Tableau de bord</h1></div><div class="admin-top-right"><a href="/" class="outline-btn">Voir la plateforme ↗</a><span id="adminIdentity"></span></div></header>
+
+      <section class="admin-page active" id="admin-page-dashboard">
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-panel"><div class="section-heading"><div><div class="eyebrow">ACTIVITÉ RÉCENTE</div><h2>Dernières commandes</h2></div><button class="text-btn" data-admin-go="orders">Voir toutes →</button></div><div id="dashboardOrders"></div></div>
+      </section>
+
+      <section class="admin-page" id="admin-page-courses">
+        <div class="admin-panel"><div class="section-heading"><div><div class="eyebrow">CATALOGUE PÉDAGOGIQUE</div><h2>Gérer les formations</h2></div><button class="gold-btn" id="newCourseButton">+ Nouvelle formation</button></div>
+          <div id="courseEditor" class="course-editor" hidden>
+            <h3 id="courseEditorTitle">Créer une formation</h3>
+            <form id="courseForm" class="admin-form-grid">
+              <input type="hidden" id="courseId">
+              <label class="wide">Titre de la formation<input id="courseTitle" maxlength="160" required></label>
+              <label>Catégorie<input id="courseCategory" maxlength="80" required placeholder="Marketing digital"></label>
+              <label>Niveau<select id="courseLevel"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option><option>Tous niveaux</option></select></label>
+              <label>Format<select id="courseType"><option value="video">Vidéo</option><option value="pdf">PDF</option><option value="ebook">E-book</option><option value="mixte">Mixte</option></select></label>
+              <label>Prix (FCFA)<input id="coursePrice" type="number" min="0" step="1" required></label>
+              <label>Durée / volume<input id="courseDuration" maxlength="80" placeholder="6 heures · 8 modules"></label>
+              <label>Image de couverture (URL ou chemin)<input id="courseImage" maxlength="500" placeholder="/media/... ou https://..."></label>
+              <label>Envoyer une image (facultatif)<input id="courseImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+              <label>Envoyer une vidéo MP4 (50 Mo max)<input id="courseVideoFile" type="file" accept="video/mp4"></label>
+              <label>Envoyer un support PDF (50 Mo max)<input id="courseResourceFile" type="file" accept="application/pdf,.pdf"></label>
+              <label class="wide">Lien vidéo / aperçu (facultatif)<input id="courseVideoUrl" maxlength="500" placeholder="https://... ou /media/..."></label>
+              <label class="wide">Lien du support PDF (facultatif)<input id="courseResourceUrl" maxlength="500" placeholder="https://... ou /media/..."></label>
+              <label class="wide">Description<textarea id="courseDescription" maxlength="3000" required></textarea></label>
+              <label class="wide">Programme · un module par ligne<textarea id="courseModules" required placeholder="Module 1 : ...&#10;Module 2 : ..."></textarea></label>
+              <label class="wide">Évaluation finale (JSON facultatif)<textarea id="courseQuiz" class="code-textarea" placeholder='[{"question":"Question ?","options":["Réponse A","Réponse B"],"correctIndex":0}]'></textarea><small>Chaque question doit contenir « question », « options » et « correctIndex ». Le seuil de réussite est paramétrable ci-dessous.</small></label>
+              <label>Seuil de réussite (%)<input id="courseCertificateThreshold" type="number" min="1" max="100" value="70" required></label>
+              <label class="checkbox-line"><input type="checkbox" id="courseCertificationEnabled" checked><span>Autoriser la délivrance du certificat pour cette formation</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="courseCertificateRequireQuiz"><span>Exiger la réussite du quiz final pour délivrer le certificat</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="courseSubscriptionOnly"><span>Réserver cette formation aux abonnés (désactiver l'achat unitaire)</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="coursePublished" checked><span>Publier cette formation dans le catalogue</span></label>
+              <div class="admin-form-actions wide"><button type="submit" class="gold-btn">Enregistrer la formation →</button><button type="button" class="outline-btn" id="cancelCourseEdit">Annuler</button><p id="courseFormMessage" class="feedback"></p></div>
+            </form>
+          </div>
+          <div id="adminCoursesList" class="admin-course-list"></div>
+        </div>
+      </section>
+
+      <section class="admin-page" id="admin-page-banners">
+        <div class="admin-panel">
+          <div class="section-heading"><div><div class="eyebrow">COMMUNICATION VISUELLE</div><h2>Gérer les affiches de l'accueil</h2></div><span class="status-chip">Défilement automatique</span></div>
+          <p class="muted">Importez une affiche depuis la galerie de votre téléphone ou de votre ordinateur. Elle apparaîtra dans le carrousel flottant de l'accueil. Vous pouvez la relier à une formation ou à un site externe sécurisé.</p>
+          <div class="banner-editor" id="bannerEditor">
+            <h3 id="bannerEditorTitle">Ajouter une affiche</h3>
+            <form id="bannerForm" class="admin-form-grid">
+              <input type="hidden" id="bannerId"><input type="hidden" id="bannerImageUrl">
+              <label class="wide">Titre de l'affiche<input id="bannerTitle" maxlength="120" required placeholder="Ex. : Nouvelle formation disponible"></label>
+              <label class="wide">Petit texte (facultatif)<input id="bannerSubtitle" maxlength="240" placeholder="Présentez brièvement l'offre ou l'annonce"></label>
+              <label class="wide">Choisir une image depuis la galerie<input id="bannerImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>Formats JPG, PNG, WEBP ou GIF · 5 Mo maximum. Sur téléphone, ce champ ouvre la galerie de photos.</small></label>
+              <div class="wide banner-image-preview-wrap"><img id="bannerImagePreview" alt="Aperçu de l'affiche" hidden><span id="bannerImagePlaceholder">L'aperçu de votre affiche apparaîtra ici.</span></div>
+              <label>Action au clic<select id="bannerTargetType"><option value="none">Aucune redirection</option><option value="formation">Ouvrir une formation de la plateforme</option><option value="external">Ouvrir un lien externe HTTPS</option></select></label>
+              <label id="bannerCourseTargetWrap">Formation ciblée<select id="bannerTargetCourse"><option value="">Choisir une formation</option></select></label>
+              <label class="wide" id="bannerExternalTargetWrap" hidden>Lien externe HTTPS<input id="bannerExternalUrl" maxlength="500" type="url" placeholder="https://exemple.com"></label>
+              <label>Texte du bouton<input id="bannerButtonLabel" maxlength="50" value="Découvrir"></label>
+              <label>Ordre d'affichage<input id="bannerPosition" type="number" min="0" max="999" value="0"></label>
+              <label class="checkbox-line"><input id="bannerActive" type="checkbox" checked><span>Afficher cette affiche sur l'accueil</span></label>
+              <div class="admin-form-actions wide"><button type="submit" class="gold-btn" id="saveBannerButton">Enregistrer l'affiche →</button><button type="button" class="outline-btn" id="cancelBannerEdit">Annuler</button><p id="bannerFormMessage" class="feedback" role="status"></p></div>
+            </form>
+          </div>
+        </div>
+        <div class="admin-panel"><div class="eyebrow">AFFICHES PUBLIÉES</div><h2>Carrousel de l'accueil</h2><div id="adminBannersList" class="admin-banner-list"></div></div>
+      </section>
+
+      <section class="admin-page" id="admin-page-learners"><div class="admin-panel"><div class="eyebrow">COMPTES INSCRITS</div><h2>Apprenants et membres</h2><div id="learnersTable"></div></div></section>
+      <section class="admin-page" id="admin-page-orders"><div class="admin-panel"><div class="eyebrow">SUIVI COMMERCIAL</div><h2>Commandes et paiements</h2><p class="muted">Confirmez une commande uniquement après vérification effective du règlement. La confirmation ouvre automatiquement l'accès à la formation.</p><div id="ordersTable"></div></div></section>
+      <section class="admin-page" id="admin-page-plans">
+        <div class="admin-panel"><div class="eyebrow">OFFRES D'ACCÈS</div><h2>Créer un forfait mensuel et annuel</h2>
+          <form id="planForm" class="admin-form-grid">
+            <input type="hidden" id="planId">
+            <label class="wide">Nom du forfait<input id="planName" maxlength="100" required placeholder="Ex. : Essentiel, Premium, Pro"></label>
+            <label>Prix mensuel (FCFA)<input id="planMonthlyPrice" type="number" min="1" required></label>
+            <label>Prix annuel (FCFA)<input id="planYearlyPrice" type="number" min="1" required></label>
+            <label class="wide">Description<textarea id="planDescription" maxlength="500" placeholder="Avantages compris dans ce forfait..."></textarea></label>
+            <div class="wide"><b>Formations comprises dans le forfait</b><p class="muted">Cochez uniquement les formations auxquelles cet abonnement donnera accès.</p><div id="planCoursesChoices" class="choice-grid"></div></div>
+            <label class="checkbox-line"><input type="checkbox" id="planActive" checked><span>Forfait disponible aux apprenants</span></label>
+            <div class="admin-form-actions wide"><button type="submit" class="gold-btn">Enregistrer le forfait →</button><button type="button" class="outline-btn" id="cancelPlanEdit">Annuler</button><p id="planMessage" class="feedback"></p></div>
+          </form>
+        </div>
+        <div class="admin-panel"><div class="eyebrow">FORFAITS EXISTANTS</div><h2>Gérer les offres publiées</h2><div id="plansTable"></div></div>
+      </section>
+      <section class="admin-page" id="admin-page-subscriptions"><div class="admin-panel"><div class="eyebrow">PAIEMENTS RÉCURRENTS</div><h2>Demandes et abonnements</h2><p class="muted">Vérifiez le paiement puis activez le forfait. L'accès aux formations sélectionnées sera accordé jusqu'à la date d'expiration affichée.</p><div id="subscriptionsTable"></div></div></section>
+      <section class="admin-page" id="admin-page-affiliates"><div class="admin-panel"><div class="eyebrow">PARRAINAGE ET RÉCOMPENSES</div><h2>Bonus d'affiliation</h2><p class="muted">Les bonus sont générés après la première activation payée d'un compte parrainé.</p><div id="affiliatesTable"></div></div></section>
+      <section class="admin-page" id="admin-page-certificates">
+        <div class="admin-panel"><div class="eyebrow">RÉUSSITE DES APPRENANTS</div><h2>Attribuer manuellement un certificat</h2>
+          <form id="manualCertificateForm" class="promo-form">
+            <label>Nom d'utilisateur ou e-mail<input id="certificateLearner" maxlength="160" required placeholder="identifiant ou e-mail"></label>
+            <label>Formation<select id="certificateCourse" required><option value="">Choisir une formation</option></select></label>
+            <button class="gold-btn" type="submit">Attribuer</button>
+          </form><p id="manualCertificateMessage" class="feedback"></p>
+        </div>
+        <div class="admin-panel"><div class="eyebrow">CERTIFICATS DÉLIVRÉS</div><h2>Suivi et validité</h2><div id="certificatesTable"></div></div>
+      </section>
+      <section class="admin-page" id="admin-page-trainers"><div class="admin-panel"><div class="eyebrow">RECRUTEMENT PÉDAGOGIQUE</div><h2>Candidatures de formateurs</h2><div id="trainersTable"></div></div></section>
+      <section class="admin-page" id="admin-page-promotions"><div class="admin-panel"><div class="eyebrow">OFFRES ET RÉDUCTIONS</div><h2>Codes promotionnels</h2><form id="promotionForm" class="promo-form"><label>Code<input id="promotionCode" required maxlength="30" placeholder="BIENVENUE10"></label><label>Type<select id="promotionType"><option value="pourcentage">Pourcentage (%)</option><option value="montant">Montant (FCFA)</option></select></label><label>Valeur<input id="promotionValue" type="number" min="1" required></label><label>Application<select id="promotionScope"><option value="tous">Formations et abonnements</option><option value="formation">Achats de formations</option><option value="abonnement">Abonnements uniquement</option></select></label><label>Nombre d'utilisations max. (0 = illimité)<input id="promotionMaxUses" type="number" min="0" value="0"></label><label>Date d'expiration (facultatif)<input id="promotionExpiry" type="date"></label><button type="submit" class="gold-btn">Créer le code</button></form><div id="promotionsTable"></div><p id="promotionMessage" class="feedback"></p></div></section>
+      <section class="admin-page" id="admin-page-settings"><div class="admin-panel"><div class="eyebrow">CONFIGURATION GÉNÉRALE</div><h2>Paramètres de la plateforme</h2><form id="settingsForm" class="settings-form"><label>Nom de la plateforme<input id="settingsName" maxlength="100" required></label><label>Accroche<input id="settingsTagline" maxlength="250"></label><label>Numéro WhatsApp (format international)<input id="settingsWhatsapp" maxlength="30" placeholder="226XXXXXXXX"></label><label>Bonus par filleul ayant souscrit (FCFA)<input id="settingsAffiliateBonus" type="number" min="0" step="1" value="1000"></label><small>Ce montant sera crédité au parrain après la première activation payée du compte recommandé.</small><h3>Moyens de paiement</h3><div id="paymentMethodsAdmin"></div><button type="button" class="outline-btn" id="addPaymentMethod">+ Ajouter un moyen de paiement</button><div><button type="submit" class="gold-btn">Enregistrer les paramètres →</button></div><p id="settingsMessage" class="feedback"></p></form></div></section>
+      <footer>Administration · Digital Intelligency Academy</footer>
+    </main>
+  </div>
+  <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/pwa.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
